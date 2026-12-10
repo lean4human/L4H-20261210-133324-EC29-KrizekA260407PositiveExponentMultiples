@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admissible n is one, which appears as the first OEIS term. Its zero exponent is defined in Lean natural arithmetic.",
+      "clause": "positive-domain",
+      "conclusion": "The equivalence is asserted for every admissible input n. The domain guard conditions both membership predicates simultaneously.",
+      "definitions": "The letter n is the value tested for sequence membership. It is the argument of the modulus and fixes the exponent n minus one.",
+      "dependencies": "The formal source of the domain is Lean’s natural-number type and the explicit lower bound. No primality assumption is introduced.",
+      "hypotheses": "The lower bound is one, matching the positive entries in the source sequence and the README’s original-statement paragraph.",
+      "nonvacuity": "The guard holds at n = 1 and at n = 17. These source entries show that the outer domain and the membership predicate are attained.",
+      "quantifiers": "The outer universal ranges over n on the positive integers and encloses the whole equivalence. Lean expresses the same range with n : ℕ and 1 ≤ n.",
+      "scope_and_credit": "The domain applies to Krizek’s third comment about A260407. Hasler is credited separately in the OEIS AUTHOR section for the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the modulus is one and the dividend is zero. Divisibility by one accepts that first sequence entry.",
+      "clause": "sequence-membership",
+      "conclusion": "The left side of the equivalence is exactly the membership predicate stated in the sequence NAME. This is the test at the source exponent.",
+      "definitions": "The OEIS NAME defines membership by divisibility of 2^(n - 1) - 1 by (n - 1)^2 + 1. Lean expands that modulus in the left clause.",
+      "dependencies": "The left predicate depends on the OEIS NAME and uses Mathlib notation for exponentiation, subtraction and divisibility over natural numbers.",
+      "hypotheses": "For positive n the difference n minus one is nonnegative and the modulus is at least one. The exponent and dividend have the intended natural values.",
+      "nonvacuity": "For n = 2 the dividend is one and the modulus is two, so this admissible input does not pass the membership test.",
+      "quantifiers": "For each already fixed positive n, the left-hand test concerns a single natural dividend and has no multiplier quantifier.",
+      "scope_and_credit": "This predicate is the sequence definition in Hasler’s A260407 entry and supplies the left side of Krizek’s alternate characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the exponent reduces to n minus one. For n = 1 the product exponent is zero even when k is positive.",
+      "clause": "positive-multiples",
+      "conclusion": "The RHS requires every positive multiplier to yield a divisible dividend. It matches the third comment’s explicit phrase for all k >= 1.",
+      "definitions": "The source’s iterated power (2^k)^(n - 1) equals 2^(k*(n - 1)). Subtracting one after this power and using the stated modulus preserves the source congruence.",
+      "dependencies": "The rewrite uses the power-of-a-power identity and the equivalence between congruence to zero and divisibility by this positive modulus.",
+      "hypotheses": "The bound on n remains in force, and the second bound 1 ≤ k applies to each multiplier. The modulus is the same for every such k.",
+      "nonvacuity": "The multiplier domain contains k = 1, so its test is substantive. At n = 1 every admissible multiplier yields dividend zero.",
+      "quantifiers": "For each fixed admissible n, the right side quantifies over all positive k. Lean places ∀ k : ℕ, 1 ≤ k inside the right side of the equivalence.",
+      "scope_and_credit": "The universal multiplier condition comes from the third OEIS comment signed by Jaroslav Krizek on June 2, 2016.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both sides accept membership. Specializing the right condition at k = 1 recovers the exact left dividend and modulus.",
+      "clause": "equivalence",
+      "conclusion": "The NAME and the comment’s alternate description give equality of membership conditions. Lean uses iff, and the fixed upstream result proves both directions.",
+      "definitions": "Sequence membership is the NAME condition. The alternate predicate is the conjunction over all positive multipliers of the divisibilities given by the comment.",
+      "dependencies": "The intended equivalence is grounded by the NAME and third comment together. The cited formal result connects its two named predicates by the same iff.",
+      "hypotheses": "The common modulus and positive n guard apply to both sides. The positive k guard applies within the right-hand predicate.",
+      "nonvacuity": "The equivalence compares meaningful tests on admissible inputs. The two sides both hold at n = 1 and both fail at n = 2, using k = 1 on the right.",
+      "quantifiers": "The proposition is universally quantified over positive n, and the universal quantifier over positive k applies only to the right predicate.",
+      "scope_and_credit": "Krizek proposed this alternate characterization. The fixed TrureTuring result resolves it in the positive direction. The second-comment intersection conjecture has a separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6475bb679c57bc3b4d3d5b83f0da061074831988610cc3d5e5a92d5dcab4eed3",
+  "repository": "lean4human/L4H-20261210-133324-EC29-KrizekA260407PositiveExponentMultiples",
+  "reviewer_operation": "site-review-skG4jJxm1FoZMkzKTmLuUNztUfFH5yHlQQFzFE8thS0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME and Krizek’s dated third comment specify both membership conditions. The frozen README and Lean target retain the positive input domain, common modulus, base exponent, universal positive multiplier, and both implications of the alternate characterization. The justified power rewrite preserves the entire comment condition. The adjacent Hasler conjecture is separately located in comment two and concerns a different predicate.",
+  "source_digest": "e6c71439fe1213b48f6395387a645343fb577d639d8bacdfad30fade81f12491",
+  "target_id": "proposition"
+}
