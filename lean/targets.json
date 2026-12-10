@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133324-EC29-KrizekA260407PositiveExponentMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following equivalence hold for every positive integer $n$?\n\n$$\nm_n \\mid (2^{n-1}-1)\n\\quad\\Longleftrightarrow\\quad\n\\forall k\\in\\mathbb Z_{\\ge 1},\\quad m_n \\mid (2^{k(n-1)}-1).\n$$",
+          "title": "Jaroslav Krizek’s OEIS A260407 conjecture on positive multiples of the exponent",
+          "value": "One divisibility test at exponent $n-1$ characterizes simultaneous divisibility at all its positive multiples."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，下列等价关系是否成立？\n\n$$\nm_n \\mid (2^{n-1}-1)\n\\quad\\Longleftrightarrow\\quad\n\\forall k\\in\\mathbb Z_{\\ge 1},\\quad m_n \\mid (2^{k(n-1)}-1).\n$$",
+          "title": "Jaroslav Krizek 的 OEIS A260407 指数正倍数猜想",
+          "value": "用指数 $n-1$ 处的一次整除性检验，即可判定其所有正倍数处是否同时满足整除条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "A260407, NAME (%N) and the third COMMENTS entry (%C), beginning “Conjecture: also numbers n such that”, signed Jaroslav Krizek, June 2, 2016.",
+        "path": "README.md",
+        "prior_credit": "M. F. Hasler contributed the sequence entry in 2015. Jaroslav Krizek proposed the equivalence on June 2, 2016. The fixed TrureTuring declaration proves it for every positive integer n.",
+        "revision": "4626d12a383ec08099444003c963c096fa313dff",
+        "sha256": "e6c71439fe1213b48f6395387a645343fb577d639d8bacdfad30fade81f12491"
+      },
+      "state": "preparing",
+      "target_digest": "2326df60d5fd95cd941d2efaaa38a5e93941d3a9d2d3f9e11c5aee9898cd7c90"
+    }
+  }
 }
