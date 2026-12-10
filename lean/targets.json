@@ -24,6 +24,30 @@
           "value": "用指数 $n-1$ 处的一次整除性检验，即可判定其所有正倍数处是否同时满足整除条件。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the exponent is zero for all admissible k and both dividends are zero, divisible by modulus one. At k = 1 the right condition is exactly the left divisibility test.",
+        "correspondence": {
+          "conclusion": "For each admissible n, membership in the NAME is equivalent to divisibility for every admissible k in the third comment. Both implications are included.",
+          "correspondence": "The frozen README and both decoded translations encode the same common modulus, powers, divisibility and quantifier placement that the frozen Lean target expresses after expanding the modulus.",
+          "definitions": "Both tests use the modulus (n - 1)^2 + 1. Congruence to zero in the comment is divisibility by this modulus. The iterated power (2^k)^(n - 1) has exponent k times (n - 1).",
+          "hypotheses": "The input n is a positive integer. The alternate test quantifies over positive integers k for each fixed n. The corresponding Lean bounds on natural numbers appear as 1 ≤ n and 1 ≤ k.",
+          "reviewer": "site-review-skG4jJxm1FoZMkzKTmLuUNztUfFH5yHlQQFzFE8thS0",
+          "scope": "The target is the third-comment conjecture. Hasler’s second-comment conjecture concerns the Fermat-number intersection with A260406 and has a separate source location.",
+          "source_statement": "OEIS A260407 NAME specifies membership at exponent n minus one. Jaroslav Krizek’s third comment specifies an alternate membership test for all k at least one."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural-number arithmetic and divisibility notation. The later solution imports the fixed TrureTuring module and unfolds its three definitions to align the upstream result with the target.",
+        "domains": "Both inputs are natural numbers bounded below by one. The exponent differences and the subtractions after powers are nonnegative, so Lean natural subtraction agrees with the intended integer expressions.",
+        "evidence": {
+          "audit_sha256": "841f28fe866cf865d43aa77b4313e725328b87c5fe4e52202f6f810fb68a5b6a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6475bb679c57bc3b4d3d5b83f0da061074831988610cc3d5e5a92d5dcab4eed3"
+        },
+        "nonvacuity": "The admissible domains include n = 1 and k = 1, and the OEIS list includes both 1 and 17. For n = 2 the modulus is 2 and the left dividend is 1, giving an admissible nonmember.",
+        "preparer": "site-publication-4626d12a383ec08099444003c963c096fa313dff",
+        "reviewer": "site-review-skG4jJxm1FoZMkzKTmLuUNztUfFH5yHlQQFzFE8thS0",
+        "source_sha256": "e6c71439fe1213b48f6395387a645343fb577d639d8bacdfad30fade81f12491",
+        "target_digest": "2326df60d5fd95cd941d2efaaa38a5e93941d3a9d2d3f9e11c5aee9898cd7c90"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "4626d12a383ec08099444003c963c096fa313dff",
         "sha256": "e6c71439fe1213b48f6395387a645343fb577d639d8bacdfad30fade81f12491"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2326df60d5fd95cd941d2efaaa38a5e93941d3a9d2d3f9e11c5aee9898cd7c90"
     }
   }
